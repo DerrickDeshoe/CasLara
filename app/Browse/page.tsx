@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import Products from "../Components/Product";
-import { HiAdjustmentsHorizontal } from "react-icons/hi2";
+
 import Toilet from "../../public/images/Shop/toilet.png";
 import Door from "../../public/images/Shop/toilet.png";
 import Geysar from "../../public/images/Shop/toilet.png";
@@ -68,7 +68,7 @@ const Page = (props: any) => {
     "Building Materials",
   ];
 
-  const toggleOverlay = () => setIsOverlayVisible(!isOverlayVisible);
+ 
 
   const handleProductClick = (product) => {
     setSelectedProduct(product);
