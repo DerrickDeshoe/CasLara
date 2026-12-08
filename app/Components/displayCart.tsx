@@ -1,4 +1,5 @@
 import { useCart } from "../Components/cartContext";
+import Image from "next/image";
 
 const Cart = () => {
   const { cart, removeFromCart } = useCart();
@@ -8,7 +9,7 @@ const Cart = () => {
       <h1>Your Cart</h1>
       {cart.map((item) => (
         <div key={item.id}>
-          <img src={item.image.src} alt={item.title} width={50} />
+          <Image src={item.image.src} alt={item.title} width={50} />
           <p>{item.title}</p>
           <p>Price: ${item.price}</p>
           <p>Quantity: {item.quantity}</p>
