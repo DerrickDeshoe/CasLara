@@ -8,14 +8,23 @@ import Door from "../../public/images/Shop/toilet.png";
 import Geysar from "../../public/images/Shop/toilet.png";
 import Tank from "../../public/images/Shop/toilet.png";
 import { motion } from "framer-motion";
+import Image, { type StaticImageData } from "next/image";
 
-const Page = (props: any) => {
-  const [isOverlayVisible, setIsOverlayVisible] = useState(false);
+interface Product {
+  id: number;
+  image: StaticImageData;
+  description: string;
+  price: number;
+  category: string;
+  colors: string[];
+}
+
+const Page = () => {
   const [selectedCategory, setSelectedCategory] = useState("All");
   const [sortType, setSortType] = useState("default");
-  const [selectedProduct, setSelectedProduct] = useState(null);
+  const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
 
-  const productData = [
+  const productData: Product[] = [
     {
       id: 1,
       image: Toilet,
@@ -68,9 +77,7 @@ const Page = (props: any) => {
     "Building Materials",
   ];
 
- 
-
-  const handleProductClick = (product) => {
+  const handleProductClick = (product: Product) => {
     setSelectedProduct(product);
   };
 
@@ -161,10 +168,10 @@ const Page = (props: any) => {
             </button>
             <div className="flex flex-col md:flex-row items-center gap-4">
               <div className="md:w-1/2 h-60 md:h-96 lg:h-[360px] border p-1 w-full rounded-2xl">
-                <img
-                  src={props.image}
+                <Image
+                  src={selectedProduct.image}
                   alt={selectedProduct.description}
-                  className="w-full "
+                  className="w-full h-full object-contain"
                 />
               </div>
               <div className="md:w-1/2 w-full flex flex-col gap-2">
@@ -178,16 +185,9 @@ const Page = (props: any) => {
                 <div className="flex flex-col gap-2 border p-2 pb-3 rounded-2xl">
                   <label>Select color</label>
                   <div className="flex flex-wrap gap-2 mt-2">
-                    <div className="w-6 h-6 flex justify-center items-center rounded-full bg-black">
-                     
-                    </div>
-                    <div className="w-6 h-6 flex justify-center items-center rounded-full bg-lightyellow">
-                    
-                    </div>
-                    <div className="w-6 h-6 flex justify-center items-center rounded-full bg-green">
-                    
-                    </div>
-                   
+                    <div className="w-6 h-6 flex justify-center items-center rounded-full bg-black"></div>
+                    <div className="w-6 h-6 flex justify-center items-center rounded-full bg-lightyellow"></div>
+                    <div className="w-6 h-6 flex justify-center items-center rounded-full bg-green"></div>
                   </div>
                 </div>
 
@@ -208,8 +208,11 @@ const Page = (props: any) => {
                     </div>
                   </div>
                 </div>
-               
-                <motion.button   whileTap={{scale:0.8}} className="bg-blue-500 text-white w-full lg:w-[50%] py-2 rounded-2xl">
+
+                <motion.button
+                  whileTap={{ scale: 0.8 }}
+                  className="bg-blue-500 text-white w-full lg:w-[50%] py-2 rounded-2xl"
+                >
                   Add to Cart
                 </motion.button>
               </div>
